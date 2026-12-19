@@ -738,7 +738,7 @@ const ms=D.map(d=>{const [name,lat,lon,city,country,src,web,o,c,closed]=d;
  const gd=G[name]||0;
  const glow=L.circleMarker([lat,lon],{radius:gd?13+gd/31*12:9,stroke:false,fillColor:'#E9B44C',fillOpacity:.16,interactive:false}).addTo(map);
  const m=L.circleMarker([lat,lon],{radius:gd?5+gd/31*9:4,color:'#0E1230',weight:1,fillOpacity:.95}).addTo(map);
- if(HS[name]) L.circleMarker([lat,lon],{radius:(gd?5+gd/31*9:4)+4,color:'#fff',weight:1.5,fill:false,dashArray:'3 3',interactive:false}).addTo(map);
+ if(HS[name]){const ring=L.circleMarker([lat,lon],{radius:(gd?5+gd/31*9:4)+4,color:'#fff',weight:1.5,fill:false,dashArray:'3 3',interactive:false}); m.on('popupopen',()=>ring.addTo(map)); m.on('popupclose',()=>ring.remove());}
  m.bindPopup(()=>{const t=T();return '<b>'+esc(name)+'</b><br>'+esc([city,country].filter(Boolean).join(', '))+(o?'<br>'+t.open.replace('{y}',o):'')+(c?'<br>'+t.close.replace('{y}',c):(closed?'<br>'+t.closed:''))+(gd?'<br><b style="color:#E9B44C;font-size:13px">'+(ART[name]&&G[name]===ART[name]?t.gda:t.gd).replace('{n}',gd)+'</b>':'')+(HS[name]?'<br><span style="color:#d9d1be">'+t.hist+' '+Object.entries(HS[name]).map(([y,n])=>y+': '+n).join(' → ')+' → 2026: '+gd+'</span>':'')+'<br><span style="color:#A9AEC8">'+t.src+esc(src)+'</span>'+(web?'<br><a href="'+esc(web)+'" target="_blank" rel="noopener">'+t.web+'</a>':'');});
  return {d,m,glow};});
 const Y0=1920,Y1=2026; const dated=D.filter(d=>d[7]);
